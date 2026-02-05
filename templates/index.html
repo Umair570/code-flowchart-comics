@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen-Z Comic Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="h-screen w-screen flex flex-col md:flex-row bg-[#f3e9dc] text-[#2c1e12] overflow-hidden">
+
+    <!-- LEFT: Editor -->
+    <div class="w-full md:w-[400px] flex flex-col bg-[#2c1e12] text-[#e6ccb2] z-20 shadow-[4px_0_0px_rgba(44,30,18,0.5)]">
+        
+        <!-- Header -->
+        <div class="p-6 border-b-4 border-[#4a3525] flex items-center justify-between bg-[#231709]">
+            <div class="flex items-center gap-3">
+                <div class="bg-[#dda15e] p-2 rounded-lg text-[#231709] border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                    <i data-lucide="zap" class="w-6 h-6 fill-current"></i>
+                </div>
+                <div>
+                    <h1 class="font-[900] text-2xl font-comic tracking-wider text-[#ede0d4] uppercase" style="text-shadow: 2px 2px 0px #000;">Comic Flow</h1>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Code Editor -->
+        <div class="flex-1 relative bg-[#1a1107]">
+            <textarea id="codeInput" 
+                class="w-full h-full p-6 font-mono text-sm resize-none focus:outline-none bg-[#1a1107] text-[#e6ccb2] leading-relaxed placeholder-[#5c4033]"
+                spellcheck="false" placeholder="Paste that python here bestie...">def check_vibes(mood):
+    energy = 0
+    print("Checking the energy...")
+    
+    while energy < 100:
+        energy += 10
+        print("Hyping up:", energy)
+        
+    if mood == "Happy":
+        return "Slay"
+    else:
+        return "Flop"</textarea>
+        </div>
+
+        <!-- Action Area -->
+        <div class="p-6 bg-[#231709] border-t-4 border-[#4a3525]">
+            <button id="generateBtn" class="group w-full py-4 bg-[#dda15e] hover:bg-[#ffc300] text-[#2c1e12] font-[900] text-xl rounded-xl border-4 border-black shadow-[6px_6px_0px_0px_#000] active:shadow-none active:translate-y-[6px] transition-all flex items-center justify-center gap-3 font-comic">
+                <span class="tracking-widest uppercase">Make it Comic</span>
+                <i data-lucide="pencil" class="w-6 h-6 group-hover:rotate-12 transition-transform"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- RIGHT: Viewer -->
+    <div class="flex-1 bg-[#f3e9dc] relative overflow-hidden flex flex-col">
+        <!-- Dot Pattern -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" 
+             style="background-image: radial-gradient(#bc6c25 2px, transparent 2px); background-size: 30px 30px;">
+        </div>
+
+        <!-- Content Area -->
+        <div id="outputContainer" class="flex-1 overflow-y-auto p-8 relative scroll-smooth custom-scrollbar">
+            
+            <!-- Empty State -->
+            <div id="placeholder" class="h-full flex flex-col items-center justify-center opacity-60 select-none">
+                <div class="w-40 h-40 bg-[#faedcd] rounded-full flex items-center justify-center mb-6 border-4 border-[#2c1e12] shadow-[8px_8px_0px_rgba(44,30,18,0.2)]">
+                    <i data-lucide="ghost" class="w-20 h-20 text-[#2c1e12]"></i>
+                </div>
+                <h2 class="text-4xl font-[900] text-[#2c1e12] mb-2 font-comic transform -rotate-2">No Vibes Yet</h2>
+                <p class="text-[#7f5539] font-bold text-lg">Spill your code on the left.</p>
+            </div>
+
+            <!-- Feed -->
+            <div id="comicFeed" class="hidden max-w-2xl mx-auto pb-32 pt-10">
+                <div id="panelsArea" class="flex flex-col gap-0 items-center w-full">
+                    <!-- Panels injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
