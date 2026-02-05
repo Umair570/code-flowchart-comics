@@ -34,7 +34,7 @@ The project is a lightweight Flask app with no database requirements.
 
 2. **Install Dependencies**
    ```bash
-   pip install flask
+   pip install -r requirements.txt
    ```
 
 3. **Start the App**
